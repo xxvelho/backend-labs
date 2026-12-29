@@ -2,6 +2,12 @@ package dev.labs.idempotency;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import dev.labs.idempotency.client.PaymentProvider;
+import dev.labs.idempotency.model.Payment;
+import dev.labs.idempotency.model.PaymentStatus;
+import dev.labs.idempotency.repository.PaymentRepository;
+import dev.labs.idempotency.service.CheckThenCharge;
+import dev.labs.idempotency.service.ClaimThenCharge;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.List;

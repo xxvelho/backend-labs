@@ -1,4 +1,4 @@
-package dev.labs.idempotency;
+package dev.labs.idempotency.model;
 
 public enum PaymentStatus {
     PROCESSING, PAID

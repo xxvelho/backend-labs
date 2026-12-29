@@ -4,10 +4,10 @@
 
 | Strategy | Order of steps | Charges per round | Failed requests |
 |---|---|---|---|
-| `CheckThenCharge` | look for the payment, charge, save | 41 to 50, almost always 50 | 108 to 144 of 1,000 |
+| `CheckThenCharge` | look for the payment, charge, save | 41 to 50, almost always 50 | 102 to 144 of 1,000 |
 | `ClaimThenCharge` | insert the key, charge, mark as paid | 1 | 0 |
 
-20 rounds of 50 requests per strategy, 5 runs on one machine. Four runs had 50 charges in every round, and one had a round with 41. The provider is a fake that takes 100 ms per charge.
+20 rounds of 50 requests per strategy, 7 runs on one machine. Five runs had 50 charges in every round. In the other two, the lowest round had 41 and 49. The provider is a fake that takes 100 ms per charge.
 
 ## Why it happens
 

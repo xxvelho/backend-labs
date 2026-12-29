@@ -1,4 +1,4 @@
-package dev.labs.idempotency;
+package dev.labs.idempotency.client;
 
 public interface PaymentProvider {
 

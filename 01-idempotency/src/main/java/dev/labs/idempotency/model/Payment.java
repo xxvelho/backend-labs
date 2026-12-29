@@ -1,4 +1,4 @@
-package dev.labs.idempotency;
+package dev.labs.idempotency.model;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

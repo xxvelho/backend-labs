@@ -1,23 +1,25 @@
-package dev.labs.idempotency;
+package dev.labs.idempotency.service;
 
+import dev.labs.idempotency.client.PaymentProvider;
+import dev.labs.idempotency.repository.PaymentRepository;
 import org.springframework.stereotype.Service;
 
 @Service
-public class CheckThenCharge {
+public class ClaimThenCharge {
 
     private final PaymentRepository payments;
     private final PaymentProvider provider;
 
-    public CheckThenCharge(PaymentRepository payments, PaymentProvider provider) {
+    public ClaimThenCharge(PaymentRepository payments, PaymentProvider provider) {
         this.payments = payments;
         this.provider = provider;
     }
 
     public void pay(String key, long amountCents) {
-        if (payments.existsById(key)) {
+        if (payments.claim(key, amountCents) == 0) {
             return;
         }
         provider.charge(key, amountCents);
-        payments.save(new Payment(key, amountCents, PaymentStatus.PAID));
+        payments.markPaid(key);
     }
 }
